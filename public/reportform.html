@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Civic Issue Reporter</title>
+    <!-- Minimal styling for readability -->
+    <link rel="stylesheet" href="/styles.css" />
+    <script defer src="/app.js"></script>
+</head>
+
+<body>
+    <main class="container">
+        <header>
+            <h1>Civic Issue Reporter</h1>
+            <p class="subtitle">Report local issues like garbage, road damage, lights, and water supply.</p>
+        </header>
+
+        <!-- Issue submission form -->
+        <section class="card">
+            <h2>Submit an Issue</h2>
+            <!-- The form is handled by app.js using the Fetch API -->
+            <form id="issueForm">
+                <div class="field">
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" placeholder="Your name" required />
+                </div>
+
+                <div class="field">
+                    <label for="category">Category</label>
+                    <select id="category" name="category" required>
+              <option value="">Select a category</option>
+              <option>Garbage</option>
+              <option>Road Damage</option>
+              <option>Street Light</option>
+              <option>Water Supply</option>
+              <option>Other</option>
+            </select>
+                </div>
+
+                <div class="field">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="4" placeholder="Describe the issue" required></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="location">Location</label>
+                    <input id="location" name="location" type="text" placeholder="Where is the issue?" required />
+                </div>
+
+                <button type="submit" class="button">Submit Issue</button>
+                <p id="formStatus" class="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <!-- Submitted issues list -->
+        <section class="card">
+            <h2>Submitted Issues</h2>
+            <div id="issuesList" class="issues"></div>
+        </section>
+    </main>
+</body>
+
+</html>
